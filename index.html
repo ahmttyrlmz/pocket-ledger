@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1b16">
+  <meta name="description" content="Pocket Ledger is a private, offline-ready expense tracker with monthly budgets, clear reports, and portable backups.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Pocket Ledger · Make room for what matters</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to ledger</a>
+  <header class="app-header">
+    <a class="brand" href="./" aria-label="Pocket Ledger home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M9 7h14v18H9zM5 11h14v14H5z"/><path d="M10 16h5m-5 4h5"/></svg></span><span>Pocket<span class="brand-light">Ledger</span></span></a>
+    <div class="header-links"><span class="connection" id="connection">Checking connection</span><a href="https://ahmttyrlmz.github.io/projects.html">Portfolio</a><a class="source-link" href="https://github.com/ahmttyrlmz/2" target="_blank" rel="noopener noreferrer">Source</a></div>
+  </header>
+  <div class="app-shell">
+    <nav class="view-nav" aria-label="Ledger views">
+      <button type="button" data-view="overview" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3z"/></svg><span>Overview</span></button>
+      <button type="button" data-view="activity"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18m-4-4 4 4 4-4M17 21V3m-4 4 4-4 4 4"/></svg><span>Activity</span></button>
+      <button type="button" data-view="budgets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9h-9zM15 3v6h6a9 9 0 0 0-6-6Z"/></svg><span>Budgets</span></button>
+      <button type="button" data-view="reports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V11h4v10M10 21V3h4v18M16 21V7h4v14"/></svg><span>Reports</span></button>
+      <button type="button" data-view="data"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 4 16 4 16 0V5M4 12v7c0 4 16 4 16 0v-7"/></svg><span>Your data</span></button>
+      <div class="nav-note"><span class="small-label">YOUR POCKET. YOUR PACE.</span><p>Little entries.<br>A clearer picture.</p><span>By Ahmet Yorulmaz</span></div>
+    </nav>
+    <main id="main" tabindex="-1">
+      <div class="persistent-error" id="persistent-error" role="alert" hidden></div>
+      <div class="page-heading">
+        <div><p class="eyebrow" id="view-eyebrow">YOUR MONEY, AT A GLANCE</p><h1 id="view-title">A little more clarity.</h1></div>
+        <label class="month-control"><span>Showing month</span><input id="month" type="month" min="1900-01" aria-label="Showing month"></label>
+      </div>
+      <div class="save-state" id="save-state" role="status" aria-live="polite">Opening your local ledger…</div>
+
+      <section id="view-overview" class="view" aria-label="Overview">
+        <div class="overview-grid">
+          <section class="balance-card"><div class="balance-top"><span class="small-label">THIS MONTH'S BALANCE</span><span class="card-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 9h18m-6 5h3M7 5V3h10v2"/></svg></span></div><div id="balance" class="balance-value">—</div><p>Income minus expenses for the selected month.</p><div class="balance-split"><div><span>Income</span><strong id="income">—</strong></div><div><span>Expenses</span><strong id="expenses">—</strong></div></div></section>
+          <section class="panel quick-panel"><span class="small-label">MAKE IT A HABIT</span><h2>One entry.<br>A clearer day.</h2><p>Keep the small things in view. Your ledger stays on this device.</p><button type="button" class="primary" data-add data-write>Add an entry <span aria-hidden="true">+</span></button></section>
+        </div>
+        <button type="button" class="primary mobile-add" data-add data-write>Add an entry <span aria-hidden="true">+</span></button>
+        <div class="two-columns">
+          <section class="panel"><div class="section-heading"><div><span class="small-label">THE LATEST</span><h2>Recent activity</h2></div><button type="button" class="text-button" data-go="activity">View all</button></div><div id="recent-list"></div></section>
+          <section class="panel"><div class="section-heading"><div><span class="small-label">A LITTLE STRUCTURE</span><h2>Budget check-in</h2></div><button type="button" class="text-button" data-go="budgets">Manage</button></div><div id="overview-budgets"></div></section>
+        </div>
+        <div id="welcome" class="welcome-banner" hidden><div><h2>A fresh page for your money.</h2><p>Add your first entry, or explore with clearly labelled sample data.</p></div><button type="button" class="secondary" data-demo data-write>Try sample ledger</button></div>
+      </section>
+
+      <section id="view-activity" class="view" aria-label="Activity" hidden>
+        <div class="panel">
+          <div class="section-heading"><div><h2>Your entries</h2><p id="activity-count" class="muted">No entries</p></div><button type="button" class="primary" data-add data-write>Add entry <span aria-hidden="true">+</span></button></div>
+          <div class="filters"><label class="search-label"><span>Search entries</span><input id="search" type="search" placeholder="Note, category, or date…" autocomplete="off"></label><label><span>Category</span><select id="category-filter"><option value="">All categories</option></select></label><label><span>Type</span><select id="type-filter"><option value="">All entries</option><option value="expense">Expenses</option><option value="income">Income</option></select></label><button type="button" class="secondary clear-filter" id="clear-filters">Clear filters</button></div>
+          <div id="activity-list"></div>
+        </div>
+      </section>
+
+      <section id="view-budgets" class="view" aria-label="Budgets" hidden>
+        <div class="budget-layout"><section class="panel"><div class="section-heading"><div><span class="small-label">PLAN, THEN ADJUST</span><h2>Category budgets</h2></div><span class="tag" id="budget-month-label"></span></div><p class="muted">Each budget belongs to the selected month. Income does not reduce category spending.</p><div id="budget-list"></div></section>
+        <section class="panel budget-form-panel"><h2>Give a category a limit.</h2><p class="muted">Save again to update an existing category budget.</p><form id="budget-form"><label><span>Category</span><select id="budget-category" required></select></label><label><span>Monthly limit <span class="currency-label">EUR</span></span><input id="budget-amount" inputmode="decimal" placeholder="120.00" required maxlength="14" autocomplete="off"></label><p class="form-error" id="budget-error" role="alert" hidden></p><button type="submit" class="primary full" data-write>Save budget</button></form></section></div>
+      </section>
+
+      <section id="view-reports" class="view" aria-label="Reports" hidden>
+        <div class="report-stats" id="report-stats"></div>
+        <div class="two-columns"><section class="panel"><span class="small-label">WHERE IT WENT</span><h2>Spending by category</h2><p class="muted">Expenses for the selected month.</p><div id="category-chart" aria-label="Spending by category, amounts and percentages"></div></section><section class="panel"><span class="small-label">THE MONTH IN FOCUS</span><h2>Your numbers, simply.</h2><div id="report-insights"></div><button type="button" class="secondary full" id="export-month">Export this month's CSV</button></section></div>
+      </section>
+
+      <section id="view-data" class="view" aria-label="Your data" hidden>
+        <div class="two-columns">
+          <section class="panel"><span class="small-label">TAKE IT WITH YOU</span><h2>Back up your ledger.</h2><p class="muted">Your entries stay in this browser. A JSON backup includes every month, category budget, and your currency. Keep a copy before clearing browser data or changing devices.</p><div class="button-stack"><button type="button" class="primary" id="export-json">Download JSON backup</button><button type="button" class="secondary" id="export-csv">Download all entries as CSV</button><label class="file-button secondary" tabindex="0" id="import-label">Restore a JSON backup<input type="file" id="import-file" accept="application/json,.json"></label></div><p class="muted" id="backup-status">No backup downloaded in this session.</p></section>
+          <section class="panel"><span class="small-label">ONE LEDGER, ONE CURRENCY</span><h2>Keep amounts consistent.</h2><p class="muted">Choose a currency before adding entries. This app does not convert exchange rates. Currency changes are locked while entries or budgets exist.</p><label><span>Ledger currency</span><select id="currency"></select></label><p id="currency-hint" class="muted"></p><div class="data-divider"></div><h3>Make yourself at home.</h3><button type="button" class="secondary full" id="install">Install / add to home screen</button><div id="install-help" class="install-help" hidden><p>On iPhone or iPad, open in Safari and choose <strong>Share → Add to Home Screen</strong>. On Android or desktop, open the browser menu and choose <strong>Install app</strong> or <strong>Add to Home screen</strong> when available.</p><p>Open the app once online and wait for “Offline ready” before relying on it without a connection.</p></div><p class="muted" id="offline-ready">Preparing offline support…</p></section>
+          <section class="panel"><span class="small-label">EXPLORE THE APP</span><h2>A sample you can clear.</h2><p class="muted">Load eight labelled example entries and three budgets for the selected month. Sample data replaces the current ledger only after confirmation.</p><button type="button" class="secondary full" data-demo data-write>Load sample ledger</button></section>
+          <section class="panel"><span class="small-label">YOU'RE IN CONTROL</span><h2>Start a fresh ledger.</h2><p class="muted">Delete entries and budgets on this device. Download a JSON backup first if you want to keep them.</p><button type="button" class="danger-button full" id="clear-data" data-write>Clear all local ledger data</button><p class="fine-print">No bank connection, cloud sync, or account. This is a personal record-keeping tool.</p></section>
+        </div>
+      </section>
+      <footer class="app-footer"><span>Pocket Ledger · Built by Ahmet Yorulmaz</span><span>MIT licensed · AI-assisted development</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toast-message"></span><button type="button" id="undo" hidden>Undo</button><button type="button" id="dismiss-toast" aria-label="Dismiss notification">×</button></div>
+
+  <dialog id="entry-dialog" aria-labelledby="entry-title">
+    <form id="entry-form" novalidate>
+      <div class="dialog-heading"><div><span class="small-label">THE SMALL THINGS ADD UP</span><h2 id="entry-title">Add an entry</h2></div><button type="button" class="icon-button" id="close-entry" aria-label="Close entry form">×</button></div>
+      <div class="entry-type" role="group" aria-label="Entry type"><button type="button" data-type="expense" aria-pressed="true">Expense</button><button type="button" data-type="income" aria-pressed="false">Income</button></div>
+      <label class="amount-field"><span>Amount <span class="currency-label">EUR</span></span><input id="entry-amount" inputmode="decimal" placeholder="0.00" autocomplete="off" maxlength="14" required></label>
+      <div class="form-pair"><label><span>Date</span><input id="entry-date" type="date" min="1900-01-01" required></label><label><span>Category</span><select id="entry-category" required></select></label></div>
+      <label><span>Note <span class="muted">optional</span></span><input id="entry-note" maxlength="500" placeholder="What was it for?" autocomplete="off"></label>
+      <p class="form-error" id="entry-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button type="button" class="danger-button" id="delete-entry" hidden>Delete entry</button><button type="submit" class="primary" id="save-entry" data-write>Save entry</button></div>
+    </form>
+  </dialog>
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-message"><div class="confirm-content"><span class="small-label">A QUICK CHECK</span><h2 id="confirm-title">Replace ledger?</h2><p id="confirm-message"></p><div class="dialog-actions"><button type="button" class="secondary" id="confirm-cancel">Cancel</button><button type="button" class="primary" id="confirm-accept">Continue</button></div></div></dialog>
+</body>
+</html>

@@ -1,0 +1,13 @@
+Pocket Ledger
+Copyright (c) 2026 Ahmet Yorulmaz.
+
+This project includes AI-assisted development. It is distributed under the
+MIT License in LICENSE. Keep the applicable copyright and permission notices
+when reusing the code. This notice does not change or revoke the permissions
+granted by that license.
+
+The developer name and portfolio links identify the project. Reuse of code
+does not imply affiliation with or endorsement by the developer.
+
+The app is a browser-local personal record-keeping tool. It does not provide
+cloud backup, encrypted storage, bank integration, or financial advice.

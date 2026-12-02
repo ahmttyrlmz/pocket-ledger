@@ -1,0 +1,8 @@
+{
+  "name": "pocket-ledger",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An offline-ready personal expense tracker and monthly budget PWA",
+  "scripts": {"test": "node --test core.test.mjs", "check": "node --check app.mjs && node --check storage.mjs && node --check sw.js"}
+}
