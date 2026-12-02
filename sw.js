@@ -1,5 +1,5 @@
 const PREFIX = `pocket-ledger-${new URL(self.registration.scope).pathname.replaceAll('/', '_')}-shell-`;
-const CACHE = PREFIX + 'v3';
+const CACHE = PREFIX + 'v4';
 const SHELL = ['./', './index.html', './style.css', './app.mjs', './core.mjs', './storage.mjs', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {
